@@ -75,7 +75,7 @@ async function init() {
 
 function renderMoods() {
   $("[data-mood-list]").innerHTML = state.menu.filters.map(filter => `
-    <button class="mood-chip" type="button" data-mood="${filter.id}">
+    <button class="mood-chip" type="button" data-mood="${filter.id}" aria-pressed="false">
       <span>${moodIcons[filter.id]}</span>${escapeHtml(filter.label)}
     </button>`).join("");
 }
@@ -222,7 +222,11 @@ function chooseMood(id) {
   state.query = "";
   $("[data-search]").value = "";
   renderTabs();
-  $$("[data-mood]").forEach(button => button.classList.toggle("active", button.dataset.mood === state.mood));
+  $$("[data-mood]").forEach(button => {
+    const active = button.dataset.mood === state.mood;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
   const panel = $("[data-recommendation]");
   if (!state.mood) {
     panel.hidden = true;

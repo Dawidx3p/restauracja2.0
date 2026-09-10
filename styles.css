@@ -386,9 +386,14 @@ dialog::backdrop { background: rgba(9,8,6,.64); backdrop-filter: blur(5px); }
   .section { padding: 76px 20px; }
   .section-heading.horizontal, .mood-heading { display: block; }
   .section-heading > p, .mood-heading > p { margin-top: 20px; }
-  .mood-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 0; padding: 0; overflow: visible; }
-  .mood-chip { width: 100%; min-width: 0; padding: 0 13px; text-align: left; }
-  .mood-chip:last-child { grid-column: 1 / -1; text-align: center; }
+  .mood-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; overflow: visible; }
+  .mood-chip { position: relative; width: 100%; min-width: 0; min-height: 82px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 18px; background: var(--paper); padding: 11px 8px; text-align: center; font-size: 13px; line-height: 1.15; box-shadow: inset 0 0 0 1px rgba(255,255,255,.34); }
+  .mood-chip span { width: 31px; height: 31px; display: grid; place-items: center; margin: 0; border-radius: 50%; background: var(--cream); font-size: 14px; transition: background .18s, color .18s, transform .18s; }
+  .mood-chip:hover, .mood-chip.active { transform: none; }
+  .mood-chip.active span { background: var(--accent); color: white; transform: scale(1.06); }
+  .mood-chip:last-child { grid-column: 1 / -1; min-height: 60px; flex-direction: row; border-color: var(--ink); background: transparent; }
+  .mood-chip:last-child span { width: 28px; height: 28px; }
+  .mood-chip:last-child.active { background: var(--ink); }
   .recommendation { grid-template-columns: 1fr; gap: 25px; }
   .recommendation-cards { display: grid; grid-template-columns: 1fr; gap: 9px; overflow: visible; }
   .mini-card { width: 100%; min-width: 0; min-height: 88px; }
@@ -440,15 +445,15 @@ dialog::backdrop { background: rgba(9,8,6,.64); backdrop-filter: blur(5px); }
   .mobile-nav .active { background: rgba(213,75,42,.08); }
   .cart-symbol { position: relative; }
   .cart-symbol b { position: absolute; top: -5px; right: -10px; min-width: 16px; height: 16px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: white; font: 700 9px var(--sans); }
-  .dish-modal { width: 100%; max-height: 94svh; margin: auto 0 0; }
-  .modal-shell { grid-template-columns: 1fr; border-radius: 22px 22px 0 0; }
+  .dish-modal { width: calc(100% - 24px); max-height: calc(100svh - 24px); margin: auto; }
+  .modal-shell { grid-template-columns: 1fr; border-radius: 22px; }
   .modal-media { min-height: 230px; height: 30vh; max-height: 270px; }
   .modal-media.no-image { display: none; }
   .modal-content { padding: 26px 20px calc(22px + env(safe-area-inset-bottom)); }
   .modal-media.no-image + .modal-content { padding-top: 62px; }
   .set-dialog .modal-content { padding-top: 62px; }
-  .set-config-modal { width: 100%; max-height: 96svh; margin: auto 0 0; }
-  .set-config-shell { border-radius: 22px 22px 0 0; padding: 38px 20px calc(22px + env(safe-area-inset-bottom)); }
+  .set-config-modal { width: calc(100% - 24px); max-height: calc(100svh - 24px); margin: auto; }
+  .set-config-shell { border-radius: 22px; padding: 38px 20px calc(22px + env(safe-area-inset-bottom)); }
   .set-config-header { padding-right: 42px; }
   .set-config-header h2 { font-size: 42px; }
   .set-configurator { margin-left: -4px; margin-right: -4px; padding: 18px 14px; }
@@ -459,8 +464,8 @@ dialog::backdrop { background: rgba(9,8,6,.64); backdrop-filter: blur(5px); }
   .dish-details { margin: 20px 0; }
   .quantity-control { margin: 18px 0 10px; }
   .dish-details { grid-template-columns: repeat(3, 1fr); }
-  .reservation-modal { width: 100%; max-height: 94svh; margin: auto 0 0; }
-  .reservation-shell { border-radius: 22px 22px 0 0; padding: 34px 20px calc(22px + env(safe-area-inset-bottom)); }
+  .reservation-modal { width: calc(100% - 24px); max-height: calc(100svh - 24px); margin: auto; }
+  .reservation-shell { border-radius: 22px; padding: 34px 20px calc(22px + env(safe-area-inset-bottom)); }
   .reservation-intro { padding-right: 48px; }
   .reservation-intro h2, .reservation-success h2 { font-size: 42px; }
   .reservation-fieldset { margin-top: 28px; }
@@ -474,8 +479,8 @@ dialog::backdrop { background: rgba(9,8,6,.64); backdrop-filter: blur(5px); }
   .reservation-submit small { text-align: left; }
   .reservation-success { min-height: min(570px, 78svh); }
   .cart-shell { padding-bottom: calc(25px + env(safe-area-inset-bottom)); }
-  .checkout-modal { width: 100%; max-height: 96svh; margin: auto 0 0; }
-  .checkout-shell { border-radius: 22px 22px 0 0; padding: 28px 20px calc(24px + env(safe-area-inset-bottom)); }
+  .checkout-modal { width: calc(100% - 24px); max-height: calc(100svh - 24px); margin: auto; }
+  .checkout-shell { border-radius: 22px; padding: 28px 20px calc(24px + env(safe-area-inset-bottom)); }
   .checkout-header h2 { font-size: 40px; }
   .checkout-progress { margin: 27px 0 31px; }
   .checkout-progress span { letter-spacing: 0; }
