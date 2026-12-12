@@ -26,10 +26,6 @@
       "label": "Na słodko"
     },
     {
-      "id": "do-40",
-      "label": "Do 40 zł"
-    },
-    {
       "id": "dla-dwojga",
       "label": "Dla dwóch osób"
     },
@@ -43,37 +39,37 @@
       "id": "pizza",
       "name": "Pizza",
       "emoji": "🍕",
-      "image": null
+      "image": "images/dishes/pizza-margherita.webp"
     },
     {
       "id": "makarony",
       "name": "Makarony",
       "emoji": "🍝",
-      "image": null
+      "image": "images/dishes/carbonara.webp"
     },
     {
       "id": "miesa-ryby",
       "name": "Mięsa i ryby",
       "emoji": "🥩",
-      "image": null
+      "image": "images/dishes/burger-firmowy.webp"
     },
     {
       "id": "lekkie",
       "name": "Lekkie",
       "emoji": "🥗",
-      "image": null
+      "image": "images/dishes/lekkie-bowl.webp"
     },
     {
       "id": "desery",
       "name": "Desery",
       "emoji": "🍰",
-      "image": null
+      "image": "images/dishes/sernik-baskijski.webp"
     },
     {
       "id": "napoje",
       "name": "Napoje",
       "emoji": "🥤",
-      "image": null
+      "image": "images/dishes/napoj-lemoniada-cytrus.webp"
     }
   ],
   "items": [
@@ -87,7 +83,6 @@
       "badges": [],
       "moods": [
         "szybko",
-        "do-40",
         "dla-dwojga"
       ],
       "diet": [
@@ -98,7 +93,7 @@
         "mleko"
       ],
       "prepMinutes": 15,
-      "image": null
+      "image": "images/dishes/pizza-margherita.webp"
     },
     {
       "id": "pizza-diavola",
@@ -121,7 +116,7 @@
         "mleko"
       ],
       "prepMinutes": 15,
-      "image": null
+      "image": "images/dishes/pizza-diavola.webp"
     },
     {
       "id": "pizza-prosciutto",
@@ -141,7 +136,7 @@
         "mleko"
       ],
       "prepMinutes": 15,
-      "image": null
+      "image": "images/dishes/pizza-prosciutto.webp"
     },
     {
       "id": "pizza-burrata",
@@ -187,7 +182,7 @@
         "mleko"
       ],
       "prepMinutes": 16,
-      "image": null
+      "image": "images/dishes/pizza-bosco.webp"
     },
     {
       "id": "pizza-verde",
@@ -199,7 +194,6 @@
       "badges": [],
       "moods": [
         "lekko",
-        "do-40",
         "dla-dwojga"
       ],
       "diet": [
@@ -209,7 +203,7 @@
         "gluten"
       ],
       "prepMinutes": 16,
-      "image": null
+      "image": "images/dishes/pizza-verde.webp"
     },
     {
       "id": "pasta-carbonara",
@@ -224,7 +218,6 @@
       "moods": [
         "konkretnie",
         "szybko",
-        "do-40",
         "zaskocz"
       ],
       "diet": [],
@@ -256,7 +249,7 @@
         "seler"
       ],
       "prepMinutes": 18,
-      "image": null
+      "image": "images/dishes/pasta-ragu.webp"
     },
     {
       "id": "pasta-funghi",
@@ -276,7 +269,7 @@
         "mleko"
       ],
       "prepMinutes": 17,
-      "image": null
+      "image": "images/dishes/pasta-funghi.webp"
     },
     {
       "id": "pasta-gamberi",
@@ -298,7 +291,7 @@
         "siarczyny"
       ],
       "prepMinutes": 18,
-      "image": null
+      "image": "images/dishes/pasta-gamberi.webp"
     },
     {
       "id": "pasta-arrabbiata",
@@ -311,8 +304,7 @@
         "ostre"
       ],
       "moods": [
-        "szybko",
-        "do-40"
+        "szybko"
       ],
       "diet": [
         "wegańskie"
@@ -321,7 +313,7 @@
         "gluten"
       ],
       "prepMinutes": 14,
-      "image": null
+      "image": "images/dishes/pasta-arrabbiata.webp"
     },
     {
       "id": "mieso-burger",
@@ -392,7 +384,7 @@
         "seler"
       ],
       "prepMinutes": 22,
-      "image": null
+      "image": "images/dishes/mieso-kurczak.webp"
     },
     {
       "id": "ryba-losos",
@@ -413,7 +405,7 @@
         "gluten"
       ],
       "prepMinutes": 20,
-      "image": null
+      "image": "images/dishes/ryba-losos.webp"
     },
     {
       "id": "mieso-zeberka",
@@ -434,7 +426,7 @@
         "gorczyca"
       ],
       "prepMinutes": 23,
-      "image": null
+      "image": "images/dishes/mieso-zeberka.webp"
     },
     {
       "id": "lekkie-bowl",
@@ -445,8 +437,7 @@
       "weight": "420 g",
       "badges": [],
       "moods": [
-        "lekko",
-        "do-40"
+        "lekko"
       ],
       "diet": [
         "wegańskie",
@@ -457,7 +448,7 @@
         "sezam"
       ],
       "prepMinutes": 14,
-      "image": null
+      "image": "images/dishes/lekkie-bowl.webp"
     },
     {
       "id": "lekkie-cezar",
@@ -469,8 +460,7 @@
       "badges": [],
       "moods": [
         "lekko",
-        "szybko",
-        "do-40"
+        "szybko"
       ],
       "diet": [],
       "allergens": [
@@ -481,7 +471,7 @@
         "gorczyca"
       ],
       "prepMinutes": 15,
-      "image": null
+      "image": "images/dishes/lekkie-cezar.webp"
     },
     {
       "id": "lekkie-burrata",
@@ -504,7 +494,7 @@
         "orzechy"
       ],
       "prepMinutes": 12,
-      "image": null
+      "image": "images/dishes/lekkie-burrata.webp"
     },
     {
       "id": "lekkie-tatar",
@@ -526,7 +516,7 @@
         "gluten"
       ],
       "prepMinutes": 13,
-      "image": null
+      "image": "images/dishes/lekkie-tatar.webp"
     },
     {
       "id": "lekkie-krem",
@@ -538,8 +528,7 @@
       "badges": [],
       "moods": [
         "lekko",
-        "szybko",
-        "do-40"
+        "szybko"
       ],
       "diet": [
         "wegańskie"
@@ -549,7 +538,7 @@
         "seler"
       ],
       "prepMinutes": 10,
-      "image": null
+      "image": "images/dishes/lekkie-krem.webp"
     },
     {
       "id": "deser-sernik",
@@ -563,7 +552,6 @@
       ],
       "moods": [
         "slodko",
-        "do-40",
         "zaskocz"
       ],
       "diet": [
@@ -586,8 +574,7 @@
       "weight": "170 g",
       "badges": [],
       "moods": [
-        "slodko",
-        "do-40"
+        "slodko"
       ],
       "diet": [
         "wegetariańskie"
@@ -598,7 +585,7 @@
         "mleko"
       ],
       "prepMinutes": 5,
-      "image": null
+      "image": "images/dishes/deser-tiramisu.webp"
     },
     {
       "id": "deser-fondant",
@@ -612,7 +599,6 @@
       ],
       "moods": [
         "slodko",
-        "do-40",
         "dla-dwojga"
       ],
       "diet": [
@@ -624,7 +610,7 @@
         "mleko"
       ],
       "prepMinutes": 14,
-      "image": null
+      "image": "images/dishes/deser-fondant.webp"
     },
     {
       "id": "deser-panna-cotta",
@@ -639,7 +625,6 @@
       "moods": [
         "slodko",
         "lekko",
-        "do-40",
         "zaskocz"
       ],
       "diet": [
@@ -650,7 +635,7 @@
         "mleko"
       ],
       "prepMinutes": 5,
-      "image": null
+      "image": "images/dishes/deser-panna-cotta.webp"
     },
     {
       "id": "deser-sorbet",
@@ -662,8 +647,7 @@
       "badges": [],
       "moods": [
         "slodko",
-        "lekko",
-        "do-40"
+        "lekko"
       ],
       "diet": [
         "wegańskie",
@@ -671,7 +655,7 @@
       ],
       "allergens": [],
       "prepMinutes": 4,
-      "image": null
+      "image": "images/dishes/deser-sorbet.webp"
     },
     {
       "id": "napoj-lemoniada-cytrus",
@@ -688,7 +672,7 @@
       ],
       "allergens": [],
       "prepMinutes": 4,
-      "image": null
+      "image": "images/dishes/napoj-lemoniada-cytrus.webp"
     },
     {
       "id": "napoj-lemoniada-malina",
@@ -707,7 +691,7 @@
       ],
       "allergens": [],
       "prepMinutes": 4,
-      "image": null
+      "image": "images/dishes/napoj-lemoniada-malina.webp"
     },
     {
       "id": "napoj-espresso",
@@ -724,7 +708,7 @@
       ],
       "allergens": [],
       "prepMinutes": 3,
-      "image": null
+      "image": "images/dishes/napoj-espresso.webp"
     },
     {
       "id": "napoj-flat-white",
@@ -742,7 +726,7 @@
         "mleko"
       ],
       "prepMinutes": 4,
-      "image": null
+      "image": "images/dishes/napoj-flat-white.webp"
     },
     {
       "id": "napoj-herbata",
@@ -759,7 +743,7 @@
       ],
       "allergens": [],
       "prepMinutes": 5,
-      "image": null
+      "image": "images/dishes/napoj-herbata.webp"
     },
     {
       "id": "napoj-woda",
@@ -776,7 +760,7 @@
       ],
       "allergens": [],
       "prepMinutes": 2,
-      "image": null
+      "image": "images/dishes/napoj-woda.webp"
     }
   ],
   "sets": [

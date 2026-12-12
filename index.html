@@ -10,8 +10,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css?v=24">
-    <script src="app.js?v=24" defer></script>
-  </head>
+    <script src="app.js?v=25" defer></script>
+  <meta name="robots" content="noindex"><link rel="stylesheet" href="bistro.css"></head>
   <body>
     <header class="topbar" data-topbar>
       <a class="wordmark" href="#start" aria-label="AMO — strona główna">AMO<span>.</span></a>
@@ -75,7 +75,7 @@
       <section class="menu-section section" id="menu" aria-labelledby="menu-title">
         <div class="mobile-menu-header">
           <div><span class="mobile-menu-logo">AMO<span>.</span></span><strong>Menu</strong></div>
-          <button type="button" data-close-mobile-menu aria-label="Zamknij menu">×</button>
+          <button class="menu-bag" type="button" data-open-cart>Koszyk · <b data-cart-count>0</b></button><button type="button" data-close-mobile-menu aria-label="Zamknij menu">×</button>
         </div>
         <div class="section-heading horizontal">
           <div>
@@ -99,9 +99,10 @@
               <input type="search" placeholder="Szukaj dania lub składnika" data-search>
             </label>
           </div>
+          <div class="budget"><label for="price">Cena do <output id="limit">90 zł</output></label><input id="price" type="range" min="10" max="90" value="90"><small id="found" aria-live="polite"></small><button id="clear" type="button">Wyczyść filtry</button></div>
           <div class="category-tabs" data-category-tabs aria-label="Kategorie menu"></div>
           <div class="dish-list" data-dish-list aria-live="polite"></div>
-          <p class="empty-state" data-empty hidden>Nie znaleźliśmy takiego dania. Spróbuj innej nazwy lub kategorii.</p>
+          <p class="empty-state" data-empty hidden>Nie znaleźliśmy takiego dania. Zmień cenę, kategorię lub wyszukiwaną frazę.</p>
         </div>
       </section>
 
@@ -140,12 +141,13 @@
         <p>ul. Dobra 24, Warszawa · codziennie 12:00–23:00</p>
         <button class="button button-primary" type="button" data-reserve>Rezerwuj stolik</button>
       </section>
+      <aside class="studio"><img src="images/kairox.png" width="145" alt="KAIROX"><strong>Chcesz podobną stronę dla swojej restauracji?</strong><a href="https://kairox.pl/formularz-kontaktowy">Poproś o bezpłatną propozycję ↗</a><button type="button" aria-label="Zamknij panel KAIROX">×</button></aside>
     </main>
 
     <footer>
       <a class="wordmark light-mark" href="#start">AMO<span>.</span></a>
       <p>Jedzenie, do którego chce się wracać.</p>
-      <p class="footer-note">Projekt demonstracyjny · dane lokalu są przykładowe</p>
+      <p class="footer-note">Projekt demonstracyjny · wizualizacje dań i przykładowe dane lokalu</p>
     </footer>
 
     <nav class="mobile-nav" aria-label="Dolna nawigacja">
@@ -218,7 +220,7 @@
           <div class="reservation-intro">
             <p class="eyebrow">Rezerwacja stolika</p>
             <h2 id="reservation-title">Kiedy się widzimy?</h2>
-            <p>Wybierz termin i zostaw numer. Potwierdzimy dostępność stolika telefonicznie.</p>
+            <p>Wybierz termin i miejsce na planie sali. To symulacja, użyj przykładowych danych.</p>
           </div>
 
           <form data-reservation-form>
@@ -237,6 +239,10 @@
               <div class="time-options" data-reservation-times></div>
             </fieldset>
 
+            <fieldset class="reservation-fieldset"><legend>Wybierz stolik</legend>
+            <div class="floor"><div class="windows">Okna · widok na ulicę</div><div id="tables"></div><div class="walls"><span>↖ Wejście</span><strong>Bar</strong></div></div>
+            <div class="key"><span>Wolny</span><span>Wybrany</span><span>Niedostępny</span></div>
+            <p id="seat" aria-live="polite"></p></fieldset>
             <div class="reservation-contact">
               <label>
                 <span>Imię</span>
@@ -257,7 +263,7 @@
             </label>
 
             <button class="reservation-submit" type="submit">
-              <span>Wyślij prośbę</span>
+              <span>Sprawdź rezerwację</span>
               <small data-reservation-summary></small>
             </button>
             <p class="reservation-demo-note">To prototyp — dane nie są nigdzie wysyłane.</p>

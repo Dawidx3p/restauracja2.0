@@ -12,6 +12,7 @@ const state = {
 const reservationState = {
   guests: 2,
   date: null,
+  table: null,
   time: "19:00"
 };
 
@@ -38,13 +39,12 @@ function formatPolishPostalCode(value) {
   return digits.length > 2 ? `${digits.slice(0, 2)}-${digits.slice(2)}` : digits;
 }
 
-const moodIcons = { "konkretnie": "●", "lekko": "◇", "szybko": "↗", "slodko": "✦", "do-40": "○", "dla-dwojga": "♡", "zaskocz": "?" };
+const moodIcons = { "konkretnie": "●", "lekko": "◇", "szybko": "↗", "slodko": "✦", "dla-dwojga": "♡", "zaskocz": "?" };
 const moodCopy = {
   "konkretnie": ["Konkretnie i sycąco", "Pełne smaku dania na większy głód."],
   "lekko": ["Lekko, ale nie nudno", "Świeże składniki i porcje, po których nadal masz energię."],
   "szybko": ["Gotowe bez czekania", "Dania, które przygotujemy w około 15 minut."],
   "slodko": ["Zostaw miejsce na deser", "Kremowe, czekoladowe albo owocowe zakończenie."],
-  "do-40": ["Dobry wybór do 40 zł", "Pełny smak w przyjaznej cenie."],
   "dla-dwojga": ["Najlepiej smakuje razem", "Pozycje stworzone do dzielenia przy jednym stole."],
   "zaskocz": ["Zaufaj nam", "Bestsellery i nowości, które warto poznać."]
 };
@@ -57,10 +57,23 @@ const setDrinkOptions = [
 
 async function init() {
   try {
-    const response = await fetch("data/menu.json?v=2");
+    if(location.protocol==="file:"){
+      await new Promise((resolve,reject)=>{
+        const local=document.createElement("script");local.src="data/offline.js";local.onload=resolve;local.onerror=reject;document.head.append(local);
+      });
+      state.menu=window.amoOffline;
+    }else{
+    const response = await fetch("data/menu.json?v=3");
     if (!response.ok) throw new Error("Nie udało się pobrać menu");
     state.menu = await response.json();
+    }
     normalizeSetCartEntries();
+    const slider=$("#price");
+    slider.max=Math.max(...state.menu.items.map(item=>item.price));
+    slider.value=slider.max;
+    slider.oninput=renderDishes;
+    $("#clear").onclick=()=>{slider.value=slider.max;state.query="";$("[data-search]").value="";setCategory("all",false)};
+    $(".studio button").onclick=()=>$(".studio").hidden=true;
     renderMoods();
     renderBestsellers();
     renderCategories();
@@ -74,9 +87,9 @@ async function init() {
 }
 
 function renderMoods() {
-  $("[data-mood-list]").innerHTML = state.menu.filters.map(filter => `
+  $("[data-mood-list]").innerHTML = [...state.menu.filters, {id:"price",label:"Ustaw budżet"}].map(filter => `
     <button class="mood-chip" type="button" data-mood="${filter.id}" aria-pressed="false">
-      <span>${moodIcons[filter.id]}</span>${escapeHtml(filter.label)}
+      <span>${moodIcons[filter.id] || "zł"}</span>${escapeHtml(filter.label)}
     </button>`).join("");
 }
 
@@ -100,7 +113,7 @@ function renderCategories() {
     return `<button class="category-card" type="button" data-category="${category.id}">
       <strong>${escapeHtml(category.name)}</strong>
       <small>${count} ${count === 5 ? "propozycji" : "pozycji"}</small>
-      <span class="category-emoji" aria-hidden="true">${category.emoji}</span>
+      <img class="category-photo" src="${category.image}" alt="" loading="lazy">
       <span aria-hidden="true">→</span>
     </button>`;
   }).join("");
@@ -108,7 +121,7 @@ function renderCategories() {
 
 function renderTabs() {
   const tabs = [{ id: "all", name: "Wszystko" }, ...state.menu.categories];
-  $("[data-category-tabs]").innerHTML = tabs.map(tab => `<button class="tab ${tab.id === state.category ? "active" : ""}" type="button" data-tab="${tab.id}">${escapeHtml(tab.name)}</button>`).join("");
+  $("[data-category-tabs]").innerHTML = tabs.map(tab => `<button class="tab ${tab.id === state.category ? "active" : ""}" type="button" data-tab="${tab.id}" aria-pressed="${tab.id===state.category}">${escapeHtml(tab.name)}</button>`).join("");
 }
 
 function orderableItems() {
@@ -181,12 +194,20 @@ function filteredItems() {
     const categoryMatch = state.category === "all" || item.category === state.category;
     const moodMatch = !state.mood || item.moods.includes(state.mood);
     const haystack = normalize([item.name, item.description, ...(item.diet || []), ...(item.badges || [])].join(" "));
-    return categoryMatch && moodMatch && (!state.query || haystack.includes(normalize(state.query)));
+    return item.price <= Number($("#price").value) && categoryMatch && moodMatch && (!state.query || haystack.includes(normalize(state.query)));
   });
 }
 
 function renderDishes() {
+  const price=$("#price");
+  const unlimited=price.value===price.max;
+  price.max=Math.max(...(state.mood?orderableItems():state.menu.items).map(item=>item.price));
+  if(unlimited)price.value=price.max;
   const items = filteredItems();
+  $("#limit").textContent=price.value+" zł";
+  price.setAttribute("aria-valuetext",price.value+" zł");
+  $("#found").textContent="Wyniki · "+items.length;
+  $("#clear").disabled=price.value===price.max&&!state.mood&&!state.query&&state.category==="all";
   const heading = state.category === "all" ? "Wszystkie dania" : state.menu.categories.find(category => category.id === state.category)?.name;
   $("[data-menu-heading]").textContent = state.mood ? moodCopy[state.mood][0] : heading;
   $("[data-dish-list]").innerHTML = items.map(item => {
@@ -203,12 +224,13 @@ function renderDishes() {
       : `<button class="dish-add-button" type="button" data-quick-add="${item.id}" aria-label="Dodaj ${escapeHtml(item.name)} do koszyka"><span>Dodaj</span><b aria-hidden="true">+</b></button>`;
     return `
     <article class="dish-row">
+      <button class="dish-pic" type="button" data-open-dish="${item.id}" aria-label="Zobacz ${escapeHtml(item.name)}"><img loading="lazy" src="${item.image || 'images/dishes/pizza-margherita.webp'}" alt=""></button>
       <div class="dish-row-title">
         <h4>${escapeHtml(item.name)}</h4>
         <strong>${money(item.price)}</strong>
       </div>
       <div class="dish-row-buttons">
-        <button class="dish-info-button" type="button" data-open-dish="${item.id}" aria-label="Dowiedz się więcej o ${escapeHtml(item.name)}">?</button>
+        <button class="dish-info-button" type="button" data-open-dish="${item.id}" aria-label="Dowiedz się więcej o ${escapeHtml(item.name)}">Szczegóły</button>
         ${orderControl}
       </div>
     </article>`;
@@ -217,6 +239,14 @@ function renderDishes() {
 }
 
 function chooseMood(id) {
+  if(id==="price"){
+    setCategory("all",false);
+    state.query="";$("[data-search]").value="";
+    if($("#price").value===$("#price").max)$("#price").value=45;
+    renderDishes();openMobileMenu();
+    $("#price").focus({preventScroll:true});return;
+  }
+  $("#price").value=$("#price").max;
   state.mood = state.mood === id ? null : id;
   state.category = "all";
   state.query = "";
@@ -270,7 +300,7 @@ function showMoodResults() {
 function setCategory(id, scroll = true) {
   state.category = id;
   state.mood = null;
-  $$("[data-mood]").forEach(button => button.classList.remove("active"));
+  $$("[data-mood]").forEach(button => {button.classList.remove("active");button.setAttribute("aria-pressed","false")});
   $("[data-recommendation]").hidden = true;
   renderTabs();
   renderDishes();
@@ -286,6 +316,7 @@ function openMobileMenu(focusSearch = false) {
     return;
   }
   document.body.classList.add("mobile-menu-open");
+  $(".menu-section").scrollTop=0;
   $("[data-open-mobile-menu]")?.setAttribute("aria-pressed", "true");
   if (focusSearch) setTimeout(() => $("[data-search]").focus(), 180);
 }
@@ -459,7 +490,7 @@ function localDateKey(date) {
 function reservationGuestLabel(guests) {
   if (guests === 1) return "1 osoba";
   if (guests < 5) return `${guests} osoby`;
-  return `${guests} osób`;
+  return guests===7?"7+ osób":`${guests} osób`;
 }
 
 function reservationDateLabel(dateKey, long = false) {
@@ -503,8 +534,26 @@ function renderReservationTimes() {
     <button class="reservation-choice ${time === reservationState.time ? "selected" : ""}" type="button" data-reservation-time="${time}" aria-pressed="${time === reservationState.time}">${time}</button>`).join("");
 }
 
+const room=[2,4,2,4,4,6,2,7,7].map((capacity,i)=>({
+  id:i+1,capacity,zone:i<3?"przy oknie":i<6?"w głębi sali":i===6?"przy wejściu":"przy barze"
+}));
+function updateTables(){
+  const r=reservationState;
+  const slot=Number(r.date.slice(-2))+Number(r.time.slice(0,2))*2+Number(r.time.slice(-2))/30;
+  const available=t=>t.capacity>=r.guests&&t.id!==1+slot%7&&t.id!==8+slot%2;
+  const candidates=room.filter(available).sort((a,b)=>a.capacity-b.capacity);
+  if(!candidates.some(t=>t.id===r.table))r.table=candidates[0].id;
+  const current=room[r.table-1];
+  $("#tables").innerHTML=room.map(t=>{
+    const cap=t.capacity===7?"7+":t.capacity;
+    const label="Stolik "+t.id+", "+t.zone+", miejsc "+cap+(available(t)?"":t.capacity<r.guests?", za mały":", zajęty");
+    return `<button type="button" class="seat s${t.capacity}" data-seat="${t.id}" aria-label="${label}" aria-pressed="${t.id===r.table}" ${available(t)?"":"disabled"}>${t.id}<small>${cap} os.</small></button>`;
+  }).join("");
+  $("#seat").textContent="Stolik "+current.id+" · "+current.zone+(r.guests===7?" · liczba miejsc do potwierdzenia":"");
+}
 function updateReservationSummary() {
-  $("[data-reservation-summary]").textContent = `${reservationGuestLabel(reservationState.guests)} · ${reservationDateLabel(reservationState.date)} · ${reservationState.time}`;
+  updateTables();
+  $("[data-reservation-summary]").textContent = `Stolik ${reservationState.table} · ${reservationGuestLabel(reservationState.guests)} · ${reservationDateLabel(reservationState.date)} · ${reservationState.time}`;
 }
 
 function renderReservation() {
@@ -523,15 +572,17 @@ function openReservation() {
   $("[data-reservation-success]").hidden = true;
   const dialog = $("[data-reservation-modal]");
   dialog.showModal();
+  $(".reservation-shell").scrollTop=0;
   document.body.classList.add("modal-open");
 }
 
 function submitReservation(form) {
   const name = new FormData(form).get("name").trim();
   $("[data-reservation-name]").textContent = name;
-  $("[data-reservation-confirmation]").textContent = `Stolik dla ${reservationGuestLabel(reservationState.guests)} — ${reservationDateLabel(reservationState.date, true)} o ${reservationState.time}.`;
+  $("[data-reservation-confirmation]").textContent = `Stolik ${reservationState.table} · ${room[reservationState.table-1].zone} · ${reservationGuestLabel(reservationState.guests)} — ${reservationDateLabel(reservationState.date, true)} o ${reservationState.time}.`;
   $("[data-reservation-form-view]").hidden = true;
   $("[data-reservation-success]").hidden = false;
+  $(".reservation-shell").scrollTop=0;
 }
 
 function orderTotal() {
@@ -631,6 +682,8 @@ function showToast(message) {
 
 function bindGlobalEvents() {
   document.addEventListener("click", event => {
+    const seat=event.target.closest("[data-seat]");
+    if(seat&&!seat.disabled){reservationState.table=Number(seat.dataset.seat);updateReservationSummary();$("#tables [aria-pressed=true]").focus({preventScroll:true})}
     const mood = event.target.closest("[data-mood]");
     const category = event.target.closest("[data-category]");
     const tab = event.target.closest("[data-tab]");
